@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flore-ser-con-sentido | Bienvenido 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #183e35;
+            --verde-oscuro: #0d2822;
+            --verde-claro: #a8c3ad;
+            --dorado: #d8b779;
+            --crema: #f8f3e9;
+            --terracota: #bc7967;
+            --blanco: #ffffff;
+            --texto: #34483e;
+            --titulo: 'Cormorant Garamond', Georgia, serif;
+            --fuente: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--crema);
+            color: var(--texto);
+            font-family: var(--fuente);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--terracota);
+            outline-offset: 6px;
+        }
+
+        ::selection {
+            background: var(--dorado);
+            color: var(--verde-oscuro);
+        }
+
+        /* ==========================
+           PANTALLA DE BIENVENIDA
+        ========================== */
+
+        #welcome {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                radial-gradient(ellipse at top, #31594a, transparent 65%),
+                var(--verde-oscuro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            color: var(--crema);
+            transition: opacity 1s, visibility 1s;
+        }
+
+        #welcome.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            max-width: 650px;
+            animation: appear 1.8s ease;
+        }
+
+        .welcome-star {
+            font-size: 65px;
+            color: var(--dorado);
+            animation: glow 3s infinite alternate;
+        }
+
+        .welcome-content h1 {
+            font-family: var(--titulo);
+            font-size: clamp(45px, 8vw, 90px);
+            font-weight: 500;
+            line-height: 1.1;
+            margin: 25px 0;
+        }
+
+        .welcome-content p {
+            font-weight: 300;
+            font-size: 16px;
+            margin: 20px auto 35px;
+            max-width: 480px;
+            opacity: .85;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .gold-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 35px;
+            border: 1px solid var(--dorado);
+            border-radius: 50px;
+            background: var(--dorado);
+            color: var(--verde-oscuro);
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s ease;
+        }
+
+        .gold-button:hover {
+            background: #ecd09b;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px #d8b77930;
+        }
+
+        /* ==========================
+           PARTÍCULAS NAVIDEÑAS
+        ========================== */
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10000;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            top: -30px;
+            color: var(--dorado);
+            animation: snowfall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-30px) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .65;
+            }
+
+            85% {
+                opacity: .5;
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(65px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px #d8b77930);
+                transform: scale(.95);
+            }
+
+            to {
+                filter: drop-shadow(0 0 25px #d8b77990);
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================
+           PORTADA PRINCIPAL
+        ========================== */
+
+        .hero {
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 15% 20%, #ffffff08, transparent 35%),
+                radial-gradient(circle at 85% 70%, #d8b77912, transparent 30%),
+                linear-gradient(145deg, #0d2822, #234e40);
+            color: var(--crema);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 25px;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid #d8b77935;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            top: -350px;
+            left: -200px;
+        }
+
+        .hero::after {
+            bottom: -350px;
+            right: -200px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 950px;
+        }
+
+        .hero .eyebrow {
+            color: var(--dorado);
+        }
+
+        .botanical {
+            width: 170px;
+            height: 120px;
+            margin: 0 auto 25px;
+            color: var(--dorado);
+        }
+
+        .hero h1 {
+            font-family: var(--titulo);
+            font-size: clamp(55px, 10vw, 125px);
+            line-height: .95;
+            font-weight: 500;
+            letter-spacing: -3px;
+            margin: 25px 0;
+        }
+
+        .hero h1 em {
+            color: var(--dorado);
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-family: var(--titulo);
+            font-size: clamp(24px, 4vw, 38px);
+            font-style: italic;
+            font-weight: 400;
+            margin: 30px 0;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            color: #e0e8dc;
+            font-size: 15px;
+        }
+
+        .hero-year {
+            color: #ffffff05;
+            font-family: var(--titulo);
+            font-size: clamp(180px, 35vw, 500px);
+            line-height: 1;
+            position: absolute;
+            bottom: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 25px;
+            font-size: 25px;
+            color: var(--dorado);
+            animation: bounce 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+        }
+
+        /* ==========================
+           SECCIONES GENERALES
+        ========================== */
+
+        section {
+            padding: 100px 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading .eyebrow {
+            color: #92713e;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-family: var(--titulo);
+            font-size: clamp(40px, 6vw, 65px);
+            font-weight: 500;
+            color: var(--verde);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .section-heading p {
+            font-size: 15px;
+            color: #64736b;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #ad8b50;
+            margin: 25px 0;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            width: 65px;
+            height: 1px;
+            background: #d8b779;
+        }
+
+        /* ==========================
+           CARTA DE FIN DE AÑO
+        ========================== */
+
+        .letter-section {
+            background: #f8f3e9;
+        }
+
+        .letter {
+            max-width: 850px;
+            margin: auto;
+            padding: clamp(30px, 6vw, 75px);
+            background: #fffdf8;
+            border: 1px solid #d8b77960;
+            position: relative;
+            box-shadow: 0 20px 70px #183e3509;
+        }
+
+        .letter::before {
+            content: "❦";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fffdf8;
+            padding: 0 20px;
+            color: #ad8b50;
+            font-size: 30px;
+        }
+
+        .letter h3 {
+            font-family: var(--titulo);
+            color: var(--verde);
+            font-size: 35px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .letter p {
+            margin-bottom: 22px;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .letter strong {
+            color: var(--verde);
+        }
+
+        .letter-signature {
+            margin-top: 35px;
+            font-family: var(--titulo);
+            font-size: 32px;
+            font-style: italic;
+            color: var(--verde);
+        }
+
+        /* ==========================
+           FRASE CENTRAL
+        ========================== */
+
+        .quote-section {
+            background: var(--verde);
+            color: var(--crema);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-section blockquote {
+            font-family: var(--titulo);
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.35;
+            font-weight: 400;
+            font-style: italic;
+            max-width: 900px;
+            margin: 25px auto;
+        }
+
+        .quote-section span {
+            color: var(--dorado);
+        }
+
+        .quote-section .eyebrow {
+            color: var(--dorado);
+        }
+
+        /* ==========================
+           TARJETAS PERSONALIZADAS
+        ========================== */
+
+        .cards-section {
+            background:
+                radial-gradient(circle at top right, #e3e9dc, transparent 40%),
+                var(--crema);
+        }
+
+        .progress-container {
+            max-width: 400px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .progress-container p {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--verde);
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            height: 5px;
+            background: #183e3515;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #789a82, #d8b779);
+            border-radius: 10px;
+            transition: width .5s ease;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+            gap: 25px;
+        }
+
+        .flip-card {
+            height: 345px;
+            perspective: 1500px;
+            background: transparent;
+            border: none;
+            padding: 0;
+            width: 100%;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .85s cubic-bezier(.2,.75,.25,1);
+            border-radius: 20px;
+        }
+
+        .flip-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #244e40, #15392e);
+            color: var(--crema);
+            border: 1px solid #d8b77970;
+            box-shadow: 0 12px 30px #183e3515;
+        }
+
+        .card-front::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #d8b77945;
+            border-radius: 13px;
+            pointer-events: none;
+        }
+
+        .card-front::after {
+            content: "✧";
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--dorado);
+            font-size: 22px;
+        }
+
+        .card-back {
+            background: #fffdf7;
+            border: 1px solid #cbb88e;
+            color: var(--verde);
+            transform: rotateY(180deg);
+            box-shadow: 0 12px 30px #183e3515;
+        }
+
+        .card-symbol {
+            color: var(--dorado);
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .initials {
+            font-family: var(--titulo);
+            font-size: 42px;
+            font-weight: 400;
+            width: 85px;
+            height: 85px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #d8b77990;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            color: var(--dorado);
+        }
+
+        .card-front h3 {
+            font-family: var(--titulo);
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.05;
+        }
+
+        .card-role {
+            text-transform: uppercase;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--dorado);
+            margin-top: 10px;
+        }
+
+        .card-instruction {
+            font-size: 11px;
+            font-weight: 300;
+            opacity: .8;
+            margin-top: 25px;
+        }
+
+        .card-back h3 {
+            font-family: var(--titulo);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-back p {
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .card-wish {
+            font-family: var(--titulo);
+            font-size: 21px;
+            font-style: italic;
+            color: #98713b;
+            margin-top: 15px;
+        }
+
+        .flip-card:nth-child(4n + 2) .card-front {
+            background: linear-gradient(145deg, #78574e, #563a33);
+        }
+
+        .flip-card:nth-child(4n + 3) .card-front {
+            background: linear-gradient(145deg, #62775c, #3c5743);
+        }
+
+        .flip-card:nth-child(4n + 4) .card-front {
+            background: linear-gradient(145deg, #344f59, #203b45);
+        }
+
+        .flip-card.facilitadora .card-front {
+            background: linear-gradient(145deg, #97733d, #5c4727);
+        }
+
+        .flip-card:hover:not(.flipped) .card-inner {
+            transform: translateY(-6px) rotateY(5deg);
+        }
+
+        .cards-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .outline-button {
+            border: 1px solid var(--verde);
+            background: transparent;
+            color: var(--verde);
+            padding: 13px 25px;
+            border-radius: 50px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .outline-button:hover {
+            background: var(--verde);
+            color: var(--crema);
+        }
+
+        /* ==========================
+           JARDÍN DE DESEOS
+        ========================== */
+
+        .garden-section {
+            background: #e8ede3;
+            text-align: center;
+        }
+
+        .garden-box {
+            max-width: 800px;
+            margin: auto;
+            background: #fffdf8;
+            border: 1px solid #c8d2c2;
+            border-radius: 25px;
+            padding: 40px 25px;
+        }
+
+        .garden-box h3 {
+            font-family: var(--titulo);
+            font-size: 35px;
+            color: var(--verde);
+            font-weight: 500;
+        }
+
+        .garden-box > p {
+            font-size: 14px;
+            margin: 10px auto 25px;
+            max-width: 550px;
+        }
+
+        .seed-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .seed {
+            padding: 12px 20px;
+            border: 1px solid #b8c8b7;
+            border-radius: 50px;
+            background: #f0f4ed;
+            color: var(--verde);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .seed:hover {
+            background: var(--verde);
+            color: var(--crema);
+            transform: translateY(-3px);
+        }
+
+        .seed.planted {
+            background: var(--verde);
+            color: var(--crema);
+            border-color: var(--verde);
+        }
+
+        #garden {
+            min-height: 130px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 10px 10px;
+        }
+
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: grow .8s cubic-bezier(.2,.8,.3,1.2);
+            transform-origin: bottom;
+        }
+
+        .flower-icon {
+            font-size: 42px;
+            line-height: 1;
+        }
+
+        .flower-stem {
+            width: 3px;
+            height: 35px;
+            background: #73936a;
+            position: relative;
+        }
+
+        .flower-stem::after {
+            content: "";
+            width: 18px;
+            height: 10px;
+            background: #91ad80;
+            border-radius: 0 100% 0 100%;
+            position: absolute;
+            top: 12px;
+            left: 2px;
+        }
+
+        .flower-name {
+            font-size: 10px;
+            color: var(--verde);
+            margin-top: 5px;
+        }
+
+        @keyframes grow {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #garden-message {
+            font-family: var(--titulo);
+            font-style: italic;
+            font-size: 25px;
+            color: var(--verde);
+            min-height: 85px;
+            padding: 20px 0;
+        }
+
+        .small-note {
+            font-size: 11px !important;
+            color: #758276;
+        }
+
+        /* ==========================
+           PAUSA DE BIENESTAR
+        ========================== */
+
+        .breathing-section {
+            background: var(--verde-oscuro);
+            color: var(--crema);
+            text-align: center;
+        }
+
+        .breathing-section h2 {
+            font-family: var(--titulo);
+            font-size: clamp(40px, 6vw, 65px);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .breathing-section > .container > p {
+            max-width: 600px;
+            margin: auto;
+            font-weight: 300;
+            font-size: 15px;
+        }
+
+        .breathing-area {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #breathing-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #9bb69a, #416d55);
+            border: 1px solid #d8b779;
+            display: grid;
+            place-items: center;
+            box-shadow:
+                0 0 0 20px #a8c3ad10,
+                0 0 0 40px #a8c3ad08,
+                0 0 60px #a8c3ad25;
+            transition: transform 4s ease-in-out;
+        }
+
+        #breathing-text {
+            font-family: var(--titulo);
+            font-size: 25px;
+            color: white;
+        }
+
+        #breathing-status {
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: var(--verde-claro);
+        }
+
+        /* ==========================
+           ESTRELLA PARA 2027
+        ========================== */
+
+        .wish-section {
+            text-align: center;
+            background: #f8f3e9;
+        }
+
+        .wish-star {
+            background: none;
+            border: none;
+            color: #c6a05b;
+            font-size: 110px;
+            line-height: 1.3;
+            display: block;
+            margin: 15px auto;
+            animation: glow 2.5s infinite alternate;
+        }
+
+        #personal-wish {
+            font-family: var(--titulo);
+            font-size: clamp(26px, 4vw, 36px);
+            font-style: italic;
+            line-height: 1.4;
+            max-width: 700px;
+            min-height: 130px;
+            margin: 25px auto;
+            color: var(--verde);
+        }
+
+        .wish-hint {
+            font-size: 12px;
+            color: #7c887e;
+        }
+
+        /* ==========================
+           CIERRE
+        ========================== */
+
+        .closing {
+            background:
+                radial-gradient(circle at top, #41654b, transparent 60%),
+                var(--verde-oscuro);
+            text-align: center;
+            color: var(--crema);
+            padding: 100px 25px 50px;
+        }
+
+        .closing-year {
+            font-family: var(--titulo);
+            font-size: clamp(110px, 22vw, 230px);
+            color: var(--dorado);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .closing h2 {
+            font-family: var(--titulo);
+            font-size: clamp(35px, 6vw, 60px);
+            font-weight: 400;
+            margin: 20px 0;
+        }
+
+        .closing p {
+            max-width: 650px;
+            margin: 15px auto;
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 2;
+        }
+
+        .closing-signature {
+            font-family: var(--titulo);
+            font-style: italic;
+            font-size: 32px;
+            color: var(--dorado);
+            margin: 35px 0;
+        }
+
+        footer {
+            border-top: 1px solid #ffffff20;
+            margin-top: 60px;
+            padding-top: 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #b3c2b7;
+        }
+
+        /* ==========================
+           CONFETI
+        ========================== */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            z-index: 10001;
+            pointer-events: none;
+            animation: confetti-fall 3.5s ease-in forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================
+           ANIMACIONES AL DESPLAZARSE
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .9s ease, transform .9s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================
+           DISEÑO RESPONSIVE
+        ========================== */
+
+        @media (max-width: 600px) {
+            section {
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-year {
+                bottom: -30px;
+            }
+
+            .eyebrow {
+                letter-spacing: 3px;
+            }
+
+            .flip-card {
+                height: 330px;
+            }
+
+            .cards-grid {
+                gap: 20px;
+            }
+
+            .letter {
+                padding: 35px 25px;
+            }
+
+            .card-back p {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .particle,
+            .confetti {
+                display: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PARTÍCULAS DECORATIVAS -->
+
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <div id="welcome">
+        <div class="welcome-content">
+
+            <div class="welcome-star" aria-hidden="true">✧</div>
+
+            <div class="eyebrow">
+                Un encuentro para agradecer
+            </div>
+
+            <h1>
+                Flore-ser<br>
+                <em>con sentido</em>
+            </h1>
+
+            <p>
+                Antes de despedir este año, regalémonos un momento
+                para reconocer lo vivido, agradecer lo compartido
+                y sembrar esperanza en lo que está por venir.
+            </p>
+
+            <button class="gold-button" id="enter-button">
+                Abrir nuestro regalo de fin de año
+                <span>✦</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- PORTADA -->
+
+    <header class="hero">
+
+        <div class="hero-year" aria-hidden="true">2027</div>
+
+        <div class="hero-content">
+
+            <svg class="botanical" viewBox="0 0 200 140"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.4" aria-hidden="true">
+
+                <path d="M100 130 Q100 70 100 20"/>
+                <path d="M100 110 Q40 95 25 45"/>
+                <path d="M100 110 Q160 95 175 45"/>
+                <path d="M100 85 Q65 60 65 25"/>
+                <path d="M100 85 Q135 60 135 25"/>
+
+                <path d="M100 65 Q65 55 77 35 Q100 40 100 65"/>
+                <path d="M100 65 Q135 55 123 35 Q100 40 100 65"/>
+
+                <path d="M55 90 Q20 90 20 65 Q50 60 55 90"/>
+                <path d="M145 90 Q180 90 180 65 Q150 60 145 90"/>
+
+                <path d="M40 70 Q10 60 20 35 Q45 45 40 70"/>
+                <path d="M160 70 Q190 60 180 35 Q155 45 160 70"/>
+
+                <path d="M100 35 Q80 10 100 3 Q120 10 100 35"/>
+
+                <circle cx="45" cy="20" r="3"/>
+                <circle cx="155" cy="20" r="3"/>
+                <circle cx="10" cy="100" r="2"/>
+                <circle cx="190" cy="100" r="2"/>
+
+            </svg>
+
+            <div class="eyebrow">
+                Especialistas de Opción Yo · Diciembre 2026
+            </div>
+
+            <h1>
+                Flore-ser<br>
+                <em>con-sentido</em>
+            </h1>
+
+            <div class="ornament">✦</div>
+
+            <div class="hero-subtitle">
+                Aun cuando cambian las estaciones,<br>
+                podemos seguir floreciendo.
+            </div>
+
+            <p class="hero-description">
+                Una celebración de quienes acompañamos,
+                sostenemos, aprendemos y también necesitamos
+                ser acompañados. Un espacio para despedir el 2026
+                y recibir juntos un nuevo comienzo.
+            </p>
+
+            <a href="#carta" class="gold-button">
+                Celebremos lo compartido
+                <span>↓</span>
+            </a>
+
+        </div>
+
+        <a href="#carta" class="scroll-indicator"
+           aria-label="Continuar hacia la carta">⌄</a>
+
+    </header>
+
+    <main>
+
+        <!-- CARTA AL GRUPO -->
+
+        <section class="letter-section" id="carta">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">Antes de cerrar el año</div>
+
+                    <h2>
+                        Unas palabras para quienes
+                        también cuidan de otros
+                    </h2>
+
+                    <div class="ornament">❦</div>
+
+                </div>
+
+                <article class="letter reveal">
+
+                    <h3>Queridos colegas:</h3>
+
+                    <p>
+                        Llegamos al final de un año que, seguramente,
+                        no ha sido exactamente como lo imaginamos.
+                        Un año de aprendizajes, encuentros, desafíos,
+                        incertidumbres y cambios que, en ocasiones,
+                        llegaron sin previo aviso y nos exigieron
+                        reorganizarnos una y otra vez.
+                    </p>
+
+                    <p>
+                        Como especialistas de Opción Yo, hemos venido
+                        transitando distintas transformaciones en la
+                        plataforma. Algunas nos han invitado a crecer;
+                        otras nos han confrontado con el cansancio,
+                        la frustración y la incertidumbre que supone
+                        adaptarse continuamente a nuevas condiciones.
+                    </p>
+
+                    <p>
+                        Y quizás una de las cosas más importantes que
+                        podemos recordar en este momento es que
+                        <strong>acompañar el bienestar de otras personas
+                        no nos hace inmunes a nuestras propias
+                        dificultades.</strong>
+                        También necesitamos descanso, comprensión,
+                        estabilidad, espacios seguros y personas
+                        con quienes compartir aquello que nos pesa.
+                    </p>
+
+                    <p>
+                        No tenemos que romantizar los cambios ni
+                        convertir cada dificultad en una oportunidad.
+                        Hay experiencias que simplemente son difíciles,
+                        y reconocerlo también es una forma de cuidarnos.
+                        Nuestra capacidad de adaptación no debería
+                        implicar renunciar a nuestras necesidades,
+                        nuestros límites o nuestro bienestar.
+                    </p>
+
+                    <p>
+                        En medio de todo ello, qué valioso ha sido
+                        coincidir en este espacio llamado
+                        <strong>Flore-ser-con-sentido</strong>.
+                        Un nombre que nos recuerda que crecer no es
+                        únicamente avanzar, sino hacerlo de una manera
+                        coherente con aquello que consideramos importante.
+                    </p>
+
+                    <p>
+                        Gracias por cada encuentro, cada reflexión,
+                        cada palabra compartida y cada oportunidad
+                        de reconocernos como personas, más allá
+                        de nuestros roles profesionales.
+                    </p>
+
+                    <p>
+                        Que el 2027 nos encuentre con nuevas
+                        oportunidades, mejores condiciones, proyectos
+                        significativos, estabilidad, salud, prosperidad
+                        y vínculos que nos permitan seguir creciendo
+                        sin dejar de cuidarnos.
+                    </p>
+
+                    <p>
+                        Que nunca nos falten motivos para celebrar,
+                        espacios para descansar, libertad para elegir
+                        nuestros caminos y personas con quienes
+                        compartirlos.
+                    </p>
+
+                    <p>
+                        Y que, independientemente de los cambios
+                        que puedan venir, recordemos que nuestro valor
+                        personal y profesional trasciende cualquier
+                        plataforma, circunstancia o etapa de la vida.
+                    </p>
+
+                    <div class="letter-signature">
+                        Con cariño y aprecio,<br>
+                        Carlos Capecchi
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- REFLEXIÓN -->
+
+        <section class="quote-section">
+
+            <div class="container reveal">
+
+                <div class="eyebrow">Un recordatorio necesario</div>
+
+                <blockquote>
+                    “No todas las estaciones son para florecer.
+                    Algunas son para echar raíces, otras para
+                    descansar y otras para descubrir que
+                    <span>también podemos crecer en una
+                    dirección diferente.</span>”
+                </blockquote>
+
+                <div class="ornament">✧</div>
+
+            </div>
+
+        </section>
+
+        <!-- TARJETAS INDIVIDUALES -->
+
+        <section class="cards-section" id="mensajes">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">Personas que hacen sentido</div>
+
+                    <h2>Un deseo especial para cada quien</h2>
+
+                    <p>
+                        Cada persona representa una historia,
+                        una manera de acompañar y un camino singular.
+                        Busca tu nombre, toca tu tarjeta y descubre
+                        el mensaje que hemos sembrado para ti.
+                    </p>
+
+                    <div class="ornament">✦</div>
+
+                </div>
+
+                <div class="progress-container">
+
+                    <p id="progress-text" aria-live="polite">
+                        0 mensajes descubiertos
+                    </p>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="cards-grid" id="cards-grid"></div>
+
+                <div class="cards-actions">
+
+                    <button class="outline-button" id="open-all">
+                        ✧ Descubrir todos los mensajes
+                    </button>
+
+                    <button class="outline-button" id="close-all">
+                        ↻ Volver a cerrar las tarjetas
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- JARDÍN INTERACTIVO -->
+
+        <section class="garden-section" id="jardin">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div class="eyebrow">Intenciones para un nuevo ciclo</div>
+
+                    <h2>¿Qué queremos cultivar en 2027?</h2>
+
+                    <p>
+                        No podemos elegir todas las circunstancias
+                        que encontraremos en el camino, pero podemos
+                        identificar aquello a lo que queremos dedicar
+                        nuestra atención, nuestro tiempo y nuestros esfuerzos.
+                    </p>
+
+                </div>
+
+                <div class="garden-box reveal">
+
+                    <h3>Nuestro jardín de intenciones</h3>
+
+                    <p>
+                        Elige las semillas que deseas llevar contigo
+                        al próximo año y observa cómo florece tu jardín.
+                    </p>
+
+                    <div class="seed-options" id="seed-options">
+
+                        <button class="seed" data-seed="Calma">Calma</button>
+                        <button class="seed" data-seed="Prosperidad">Prosperidad</button>
+                        <button class="seed" data-seed="Salud">Salud</button>
+                        <button class="seed" data-seed="Libertad">Libertad</button>
+                        <button class="seed" data-seed="Estabilidad">Estabilidad</button>
+                        <button class="seed" data-seed="Conexión">Conexión</button>
+                        <button class="seed" data-seed="Valentía">Valentía</button>
+                        <button class="seed" data-seed="Descanso">Descanso</button>
+                        <button class="seed" data-seed="Esperanza">Esperanza</button>
+                        <button class="seed" data-seed="Amor">Amor</button>
+                        <button class="seed" data-seed="Sentido">Sentido</button>
+                        <button class="seed" data-seed="Alegría">Alegría</button>
+
+                    </div>
+
+                    <div id="garden" aria-live="polite"></div>
+
+                    <div id="garden-message" aria-live="polite">
+                        Todo jardín comienza con una pequeña semilla.
+                    </div>
+
+                    <button class="outline-button" id="reset-garden">
+                        Volver a sembrar
+                    </button>
+
+                    <p class="small-note">
+                        Este jardín es simbólico y personal.
+                        Tus elecciones no se envían a ningún servidor.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAUSA INTERACTIVA DE BIENESTAR -->
+
+        <section class="breathing-section">
+
+            <div class="container reveal">
+
+                <div class="eyebrow" style="color: var(--dorado);">
+                    Un momento para nosotros
+                </div>
+
+                <h2>También merecemos una pausa</h2>
+
+                <p>
+                    Por unos instantes, no hay nada que resolver,
+                    ninguna sesión que preparar ni ninguna exigencia
+                    que atender. Permítete estar aquí, respirar
+                    cómodamente y dedicarte este pequeño momento.
+                </p>
+
+                <div class="breathing-area">
+
+                    <div id="breathing-circle">
+
+                        <span id="breathing-text">Presencia</span>
+
+                    </div>
+
+                </div>
+
+                <div id="breathing-status" aria-live="polite">
+                    Una pausa de aproximadamente un minuto.
+                    Sigue el ritmo solo si te resulta cómodo.
+                </div>
+
+                <button class="gold-button" id="breathing-button">
+                    Comenzar mi pausa
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- DESEOS ALEATORIOS -->
+
+        <section class="wish-section">
+
+            <div class="container reveal">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">Un pequeño regalo del universo</div>
+
+                    <h2>Una estrella para tu 2027</h2>
+
+                    <p>
+                        Entre tantos caminos posibles, aquí tienes
+                        un pequeño deseo para acompañar el tuyo.
+                    </p>
+
+                </div>
+
+                <button class="wish-star" id="wish-star"
+                        aria-label="Descubrir un deseo para 2027">
+                    ✧
+                </button>
+
+                <p class="wish-hint">
+                    Toca la estrella para descubrir tu deseo
+                </p>
+
+                <div id="personal-wish" aria-live="polite">
+                    Hay nuevos comienzos esperando por ti...
+                </div>
+
+                <button class="outline-button" id="another-wish">
+                    Descubrir otro deseo
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- DESPEDIDA -->
+
+        <section class="closing">
+
+            <div class="container reveal">
+
+                <div class="eyebrow" style="color: var(--dorado);">
+                    Por todo lo que está por venir
+                </div>
+
+                <div class="closing-year">2027</div>
+
+                <h2>Que la vida nos encuentre floreciendo</h2>
+
+                <div class="ornament">❦</div>
+
+                <p>
+                    Que tengamos trabajo que nos dignifique,
+                    oportunidades que nos entusiasmen,
+                    tranquilidad que nos permita disfrutar
+                    y suficiente tiempo para vivir aquello
+                    que tanto invitamos a otros a vivir.
+                </p>
+
+                <p>
+                    Que podamos acompañar sin olvidarnos de nosotros,
+                    crecer sin agotarnos, comprometernos sin
+                    abandonarnos y celebrar sin esperar
+                    a que todo sea perfecto.
+                </p>
+
+                <p>
+                    Que esta Navidad y el nuevo año estén llenos
+                    de bienestar, salud, abundancia, amor y
+                    momentos que merezcan ser recordados.
+                </p>
+
+                <div class="closing-signature">
+                    ¡Felices fiestas, Flore-ser-con-sentido!
+                </div>
+
+                <button class="gold-button" id="celebrate-button">
+                    ✦ Celebremos un nuevo comienzo
+                </button>
+
+                <footer>
+                    HECHO CON CARIÑO POR CARLOS CAPECCHI<br>
+                    <span style="display: inline-block; margin-top: 10px;">
+                        OPCIÓN YO · FLORE-SER-CON-SENTIDO · 2026 — 2027
+                    </span>
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        /* ==========================
+           DATOS DE LOS INTEGRANTES
+
+           Se incluyen los 16 nombres proporcionados.
+           Puedes añadir al integrante número 17
+           siguiendo la misma estructura.
+        ========================== */
+
+        const integrantes = [
+
+            {
+                nombre: "Alejandra Álvarez",
+                iniciales: "AA",
+                simbolo: "✿",
+                mensaje: "Alejandra, que este nuevo año te permita descubrir oportunidades que estén a la altura de tus sueños. Que encuentres tranquilidad en tus decisiones, reconocimiento en tu trabajo y espacios donde puedas ser tú misma sin exigencias innecesarias.",
+                deseo: "Que florezcan tus posibilidades."
+            },
+
+            {
+                nombre: "Angela Dueñas",
+                iniciales: "AD",
+                simbolo: "✧",
+                mensaje: "Angela, deseo que el 2027 te regale caminos más amables, proyectos que despierten tu entusiasmo y momentos en los que puedas disfrutar sin sentir que siempre hay algo pendiente. Que la vida también te devuelva cuidado.",
+                deseo: "Que encuentres calma y abundancia."
+            },
+
+            {
+                nombre: "Carlos Capecchi",
+                iniciales: "CC",
+                simbolo: "❦",
+                mensaje: "Carlos, que este año recuerdes que no todo tiene que convertirse en una meta por alcanzar. Que tus proyectos encuentren caminos fértiles, que tu trabajo sea reconocido y que puedas construir una vida en la que también haya espacio para disfrutar, descansar y celebrar.",
+                deseo: "Que el crecimiento también sea bienestar."
+            },
+
+            {
+                nombre: "Claudia Diaz",
+                iniciales: "CD",
+                simbolo: "✦",
+                mensaje: "Claudia, que los cambios del próximo año te acerquen a lugares donde puedas sentirte valorada y tranquila. Que cada nuevo proyecto represente una posibilidad de bienestar y que nunca te falten razones para confiar en tus propias decisiones.",
+                deseo: "Que lleguen tiempos de estabilidad."
+            },
+
+            {
+                nombre: "Franliz Abreu",
+                iniciales: "FA",
+                simbolo: "❀",
+                rol: "Nuestra facilitadora",
+                facilitadora: true,
+                mensaje: "Franliz, gracias por facilitar este espacio de encuentro, reflexión y crecimiento compartido. Que el 2027 te permita recibir también aquello que contribuyes a generar para los demás: acompañamiento, reconocimiento, conexión y bienestar.",
+                deseo: "Que la vida también te sostenga."
+            },
+
+            {
+                nombre: "Isabel Rocha",
+                iniciales: "IR",
+                simbolo: "✿",
+                mensaje: "Isabel, que este nuevo ciclo llegue acompañado de oportunidades significativas, conversaciones que nutran y decisiones que te acerquen a la vida que deseas construir. Que puedas disfrutar tanto del camino como de sus resultados.",
+                deseo: "Que florezca aquello que valoras."
+            },
+
+            {
+                nombre: "Julia Zarza",
+                iniciales: "JZ",
+                simbolo: "✧",
+                mensaje: "Julia, deseo que el 2027 sea un año de nuevos horizontes, aprendizajes elegidos y experiencias que renueven tu entusiasmo. Que tengas libertad para cambiar de dirección cuando lo necesites y serenidad para disfrutar lo que ya has construido.",
+                deseo: "Que cada camino tenga sentido."
+            },
+
+            {
+                nombre: "Lennys Astorga",
+                iniciales: "LA",
+                simbolo: "❦",
+                mensaje: "Lennys, que el próximo año te encuentre rodeada de personas que sumen, oportunidades que te inspiren y circunstancias que te permitan crecer sin tener que sacrificar tu tranquilidad. Que puedas reconocer y celebrar cada pequeño logro.",
+                deseo: "Que la alegría encuentre espacio."
+            },
+
+            {
+                nombre: "María Salas",
+                iniciales: "MS",
+                simbolo: "✦",
+                mensaje: "María, que este nuevo año esté lleno de momentos que te recuerden que la vida es mucho más que responsabilidades. Que lleguen proyectos gratificantes, vínculos recíprocos y experiencias que te permitan disfrutar del presente.",
+                deseo: "Que nunca te falten motivos para sonreír."
+            },
+
+            {
+                nombre: "Mariela Melgarejo",
+                iniciales: "MM",
+                simbolo: "❀",
+                mensaje: "Mariela, deseo que el 2027 te traiga la posibilidad de elegir con libertad, avanzar a tu propio ritmo y encontrar espacios en los que tu trabajo y tu presencia sean apreciados. Que la prosperidad llegue de muchas maneras a tu vida.",
+                deseo: "Que la abundancia te acompañe."
+            },
+
+            {
+                nombre: "Mónica Romero",
+                iniciales: "MR",
+                simbolo: "✿",
+                mensaje: "Mónica, que el próximo año te regale experiencias que despierten tu curiosidad, proyectos que conecten con tus valores y momentos de descanso verdaderamente reparadores. Que puedas hacer lugar a aquello que te hace bien.",
+                deseo: "Que el bienestar sea parte del camino."
+            },
+
+            {
+                nombre: "Nely Vargas",
+                iniciales: "NV",
+                simbolo: "✧",
+                mensaje: "Nely, deseo que encuentres en el 2027 nuevas razones para ilusionarte, oportunidades que te permitan desplegar tus capacidades y personas con quienes compartir tus alegrías. Que la incertidumbre deje espacio para la tranquilidad.",
+                deseo: "Que lleguen buenas noticias."
+            },
+
+            {
+                nombre: "Paola Peña",
+                iniciales: "PP",
+                simbolo: "❦",
+                mensaje: "Paola, que este nuevo ciclo te permita acercarte a tus sueños sin alejarte de ti misma. Que encuentres equilibrio entre tus compromisos y tus deseos, entre lo que ofreces a los demás y lo que necesitas para estar bien.",
+                deseo: "Que puedas crecer sin dejar de cuidarte."
+            },
+
+            {
+                nombre: "Vicky Matos",
+                iniciales: "VM",
+                simbolo: "✦",
+                mensaje: "Vicky, que el 2027 llegue con experiencias que te sorprendan gratamente, posibilidades que amplíen tus horizontes y momentos sencillos que se conviertan en grandes recuerdos. Que la vida te permita celebrar mucho más.",
+                deseo: "Que la ilusión se renueve."
+            },
+
+            {
+                nombre: "Yohana Castaño",
+                iniciales: "YC",
+                simbolo: "❀",
+                mensaje: "Yohana, deseo que este año te encuentre construyendo caminos coherentes con lo que realmente importa para ti. Que tengas oportunidades para crecer, libertad para elegir y tranquilidad para disfrutar de cada nueva etapa.",
+                deseo: "Que tus decisiones te acerquen al bienestar."
+            },
+
+            {
+                nombre: "Valentina Croes",
+                iniciales: "VC",
+                simbolo: "✿",
+                mensaje: "Valentina, que el 2027 esté lleno de posibilidades, encuentros significativos y proyectos que te permitan seguir descubriendo todo lo que puedes construir. Que nunca falten esperanza, amor y espacios donde puedas florecer a tu manera.",
+                deseo: "Que la vida te sorprenda bonito."
+            }
+
+        ];
+
+
+        /* ==========================
+           BIENVENIDA
+        ========================== */
+
+        const welcome = document.getElementById("welcome");
+        const enterButton = document.getElementById("enter-button");
+
+        document.body.style.overflow = "hidden";
+
+        enterButton.addEventListener("click", () => {
+
+            welcome.classList.add("hidden");
+
+            document.body.style.overflow = "";
+
+            launchConfetti(65);
+
+            setTimeout(() => {
+                welcome.remove();
+            }, 1100);
+
+        });
+
+
+        /* ==========================
+           PARTÍCULAS NAVIDEÑAS
+        ========================== */
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        const particlesContainer = document.getElementById("particles");
+
+        const particleSymbols = ["✦", "✧", "·", "❄", "✳"];
+
+        if (!reducedMotion) {
+
+            for (let i = 0; i < 40; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.className = "particle";
+
+                particle.textContent = particleSymbols[
+                    Math.floor(Math.random() * particleSymbols.length)
+                ];
+
+                particle.style.left = Math.random() * 100 + "%";
+
+                particle.style.fontSize =
+                    Math.random() * 10 + 5 + "px";
+
+                particle.style.animationDuration =
+                    Math.random() * 15 + 12 + "s";
+
+                particle.style.animationDelay =
+                    Math.random() * -25 + "s";
+
+                particlesContainer.appendChild(particle);
+
+            }
+
+        }
+
+
+        /* ==========================
+           CREACIÓN DE TARJETAS
+        ========================== */
+
+        const cardsGrid = document.getElementById("cards-grid");
+
+        const discovered = new Set();
+
+        integrantes.forEach((persona, index) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+
+            card.className = "flip-card";
+
+            if (persona.facilitadora) {
+                card.classList.add("facilitadora");
+            }
+
+            card.setAttribute(
+                "aria-label",
+                `Descubrir mensaje para ${persona.nombre}`
+            );
+
+            card.setAttribute("aria-pressed", "false");
+
+            card.dataset.index = index;
+
+            card.innerHTML = `
+
+                <div class="card-inner">
+
+                    <div class="card-front">
+
+                        <div class="initials">
+                            ${persona.iniciales}
+                        </div>
+
+                        <h3>${persona.nombre}</h3>
+
+                        <div class="card-role">
+                            ${persona.rol || "Flore-ser-con-sentido"}
+                        </div>
+
+                        <div class="card-instruction">
+                            Toca para descubrir tu mensaje ↻
+                        </div>
+
+                    </div>
+
+                    <div class="card-back" aria-hidden="true">
+
+                        <div class="card-symbol">
+                            ${persona.simbolo}
+                        </div>
+
+                        <h3>
+                            Para ${persona.nombre.split(" ")[0]}
+                        </h3>
+
+                        <p>${persona.mensaje}</p>
+
+                        <div class="card-wish">
+                            ${persona.deseo}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            card.addEventListener("click", () => {
+
+                const isFlipped = !card.classList.contains("flipped");
+
+                setCardState(card, isFlipped);
+
+            });
+
+            cardsGrid.appendChild(card);
+
+        });
+
+
+        function setCardState(card, flipped) {
+
+            const index = Number(card.dataset.index);
+
+            card.classList.toggle("flipped", flipped);
+
+            card.setAttribute("aria-pressed", String(flipped));
+
+            card.querySelector(".card-front")
+                .setAttribute("aria-hidden", String(flipped));
+
+            card.querySelector(".card-back")
+                .setAttribute("aria-hidden", String(!flipped));
+
+            card.setAttribute(
+                "aria-label",
+                flipped
+                    ? `Mensaje para ${integrantes[index].nombre}: ${integrantes[index].mensaje} ${integrantes[index].deseo}`
+                    : `Descubrir mensaje para ${integrantes[index].nombre}`
+            );
+
+            if (flipped) {
+
+                const previousSize = discovered.size;
+
+                discovered.add(index);
+
+                updateProgress();
+
+                if (
+                    discovered.size === integrantes.length &&
+                    previousSize !== integrantes.length
+                ) {
+                    launchConfetti(100);
+                }
+
+            }
+
+        }
+
+
+        function updateProgress() {
+
+            const total = integrantes.length;
+
+            const percentage = discovered.size / total * 100;
+
+            document.getElementById("progress-bar").style.width =
+                percentage + "%";
+
+            document.getElementById("progress-text").textContent =
+                discovered.size === total
+                    ? "✦ Todos los mensajes han florecido"
+                    : `${discovered.size} de ${total} mensajes descubiertos`;
+
+        }
+
+        updateProgress();
+
+
+        /* ABRIR TODAS LAS TARJETAS */
+
+        let cardTimers = [];
+
+        document.getElementById("open-all")
+            .addEventListener("click", () => {
+
+                cardTimers.forEach(clearTimeout);
+
+                cardTimers = [];
+
+                document.querySelectorAll(".flip-card")
+                    .forEach((card, index) => {
+
+                        const timer = setTimeout(() => {
+
+                            setCardState(card, true);
+
+                        }, index * 100);
+
+                        cardTimers.push(timer);
+
+                    });
+
+            });
+
+
+        /* CERRAR TODAS LAS TARJETAS */
+
+        document.getElementById("close-all")
+            .addEventListener("click", () => {
+
+                cardTimers.forEach(clearTimeout);
+
+                cardTimers = [];
+
+                document.querySelectorAll(".flip-card")
+                    .forEach(card => {
+
+                        setCardState(card, false);
+
+                    });
+
+            });
+
+
+        /* ==========================
+           JARDÍN DE INTENCIONES
+        ========================== */
+
+        const garden = document.getElementById("garden");
+
+        const gardenMessage = document.getElementById("garden-message");
+
+        const plantedSeeds = new Set();
+
+        const seedData = {
+
+            "Calma": {
+                icon: "🌼",
+                message: "Que encuentres momentos de serenidad, incluso cuando no todo esté resuelto."
+            },
+
+            "Prosperidad": {
+                icon: "🌻",
+                message: "Que lleguen oportunidades justas, reconocimiento y abundancia a tu vida."
+            },
+
+            "Salud": {
+                icon: "🌿",
+                message: "Que puedas cuidar tu cuerpo, tu mente y aquello que sostiene tu bienestar."
+            },
+
+            "Libertad": {
+                icon: "🪻",
+                message: "Que tengas la posibilidad de elegir caminos coherentes con tus valores."
+            },
+
+            "Estabilidad": {
+                icon: "🌷",
+                message: "Que encuentres condiciones que te permitan construir con tranquilidad."
+            },
+
+            "Conexión": {
+                icon: "🌸",
+                message: "Que tus vínculos sean espacios de reciprocidad, compañía y autenticidad."
+            },
+
+            "Valentía": {
+                icon: "🌺",
+                message: "Que puedas avanzar hacia lo importante, aun cuando aparezca la incertidumbre."
+            },
+
+            "Descanso": {
+                icon: "🌱",
+                message: "Que descansar sea una parte legítima de tu vida y no una recompensa por agotarte."
+            },
+
+            "Esperanza": {
+                icon: "🌼",
+                message: "Que puedas reconocer nuevas posibilidades sin negar las dificultades del presente."
+            },
+
+            "Amor": {
+                icon: "🌹",
+                message: "Que encuentres amor en tus vínculos, en tus decisiones y en la manera de tratarte."
+            },
+
+            "Sentido": {
+                icon: "🪷",
+                message: "Que tus esfuerzos estén conectados con aquello que verdaderamente importa para ti."
+            },
+
+            "Alegría": {
+                icon: "🌻",
+                message: "Que disfrutes de lo cotidiano sin esperar a que todas las condiciones sean perfectas."
+            }
+
+        };
+
+
+        document.querySelectorAll(".seed").forEach(button => {
+
+            button.setAttribute("aria-pressed", "false");
+
+            button.addEventListener("click", () => {
+
+                const seed = button.dataset.seed;
+
+                if (plantedSeeds.has(seed)) {
+
+                    plantedSeeds.delete(seed);
+
+                    button.classList.remove("planted");
+
+                    button.setAttribute("aria-pressed", "false");
+
+                    const flower = Array.from(garden.children)
+                        .find(item => item.dataset.seed === seed);
+
+                    if (flower) flower.remove();
+
+                    gardenMessage.textContent =
+                        plantedSeeds.size
+                            ? "Puedes elegir qué cultivar, a tu propio ritmo."
+                            : "Todo jardín comienza con una pequeña semilla.";
+
+                    return;
+
+                }
+
+                plantedSeeds.add(seed);
+
+                button.classList.add("planted");
+
+                button.setAttribute("aria-pressed", "true");
+
+                const flower = document.createElement("div");
+
+                flower.className = "flower";
+
+                flower.dataset.seed = seed;
+
+                flower.innerHTML = `
+
+                    <span class="flower-icon">
+                        ${seedData[seed].icon}
+                    </span>
+
+                    <span class="flower-stem"></span>
+
+                    <span class="flower-name">
+                        ${seed}
+                    </span>
+
+                `;
+
+                garden.appendChild(flower);
+
+                gardenMessage.textContent = seedData[seed].message;
+
+                if (plantedSeeds.size === Object.keys(seedData).length) {
+
+                    gardenMessage.textContent =
+                        "¡Que todas estas intenciones encuentren tierra fértil en tu 2027!";
+
+                    launchConfetti(80);
+
+                }
+
+            });
+
+        });
+
+
+        document.getElementById("reset-garden")
+            .addEventListener("click", () => {
+
+                plantedSeeds.clear();
+
+                garden.innerHTML = "";
+
+                document.querySelectorAll(".seed")
+                    .forEach(button => {
+
+                        button.classList.remove("planted");
+
+                        button.setAttribute("aria-pressed", "false");
+
+                    });
+
+                gardenMessage.textContent =
+                    "Siempre podemos volver a sembrar.";
+
+            });
+
+
+        /* ==========================
+           EJERCICIO DE RESPIRACIÓN
+        ========================== */
+
+        const breathingCircle =
+            document.getElementById("breathing-circle");
+
+        const breathingText =
+            document.getElementById("breathing-text");
+
+        const breathingStatus =
+            document.getElementById("breathing-status");
+
+        const breathingButton =
+            document.getElementById("breathing-button");
+
+        let breathingActive = false;
+
+        let breathingTimer;
+
+        let breathingCycles = 0;
+
+        const totalCycles = 6;
+
+
+        function breathingCycle() {
+
+            if (!breathingActive) return;
+
+            if (breathingCycles >= totalCycles) {
+
+                stopBreathing(true);
+
+                return;
+
+            }
+
+            breathingStatus.textContent =
+                `Ciclo ${breathingCycles + 1} de ${totalCycles}`;
+
+            breathingText.textContent = "Inhala";
+
+            breathingCircle.style.transition =
+                "transform 4s ease-in-out";
+
+            breathingCircle.style.transform = "scale(1.4)";
+
+            breathingTimer = setTimeout(() => {
+
+                if (!breathingActive) return;
+
+                breathingText.textContent = "Exhala";
+
+                breathingCircle.style.transition =
+                    "transform 6s ease-in-out";
+
+                breathingCircle.style.transform = "scale(1)";
+
+                breathingTimer = setTimeout(() => {
+
+                    breathingCycles++;
+
+                    breathingCycle();
+
+                }, 6000);
+
+            }, 4000);
+
+        }
+
+
+        function stopBreathing(completed = false) {
+
+            clearTimeout(breathingTimer);
+
+            breathingActive = false;
+
+            breathingCircle.style.transition =
+                "transform 1s ease";
+
+            breathingCircle.style.transform = "scale(1)";
+
+            breathingText.textContent =
+                completed ? "Gracias" : "Presencia";
+
+            breathingStatus.textContent =
+                completed
+                    ? "Gracias por dedicarte este momento. También mereces tu propio cuidado."
+                    : "Puedes regresar a esta pausa cuando lo desees.";
+
+            breathingButton.textContent =
+                "Comenzar otra pausa";
+
+        }
+
+
+        breathingButton.addEventListener("click", () => {
+
+            if (breathingActive) {
+
+                stopBreathing();
+
+                return;
+
+            }
+
+            breathingActive = true;
+
+            breathingCycles = 0;
+
+            breathingButton.textContent = "Finalizar pausa";
+
+            breathingCycle();
+
+        });
+
+
+        /* ==========================
+           DESEOS ALEATORIOS PARA 2027
+        ========================== */
+
+        const wishes = [
+
+            "Que el 2027 te sorprenda con oportunidades que no tengas que perseguir a costa de tu bienestar.",
+
+            "Que nunca tengas que hacerte más pequeño para encajar en espacios que no reconocen tu valor.",
+
+            "Que encuentres estabilidad sin renunciar a tu libertad, y libertad sin perder tu tranquilidad.",
+
+            "Que el trabajo sea una parte significativa de tu vida, pero nunca la totalidad de ella.",
+
+            "Que tengas salud para disfrutar, prosperidad para elegir y tiempo para compartir.",
+
+            "Que las puertas que se abran te conduzcan hacia lugares donde puedas crecer con dignidad.",
+
+            "Que puedas acompañar a otros sin olvidarte de acompañarte a ti.",
+
+            "Que los cambios que lleguen traigan consigo condiciones más amables y posibilidades más justas.",
+
+            "Que tu vida esté llena de conversaciones sinceras, abrazos oportunos y alegrías inesperadas.",
+
+            "Que puedas celebrar tus avances sin convertir inmediatamente cada logro en una nueva exigencia.",
+
+            "Que encuentres personas con quienes no tengas que explicar constantemente por qué mereces ser cuidado.",
+
+            "Que tengas la valentía de comenzar de nuevo cuando el camino que recorres ya no tenga sentido para ti.",
+
+            "Que tu crecimiento profesional vaya acompañado de bienestar personal, estabilidad económica y satisfacción.",
+
+            "Que puedas descansar sin culpa, disfrutar sin prisa y vivir sin posponer siempre lo importante.",
+
+            "Que este nuevo año te permita dedicar más tiempo a vivir aquello que tanto ayudas a otros a construir.",
+
+            "Que la incertidumbre no te impida reconocer las posibilidades que todavía existen.",
+
+            "Que encuentres abundancia en tus proyectos, serenidad en tus días y reciprocidad en tus vínculos.",
+
+            "Que tengas muchos momentos en los que puedas decir: esto también era lo que quería para mi vida."
+
+        ];
+
+        let lastWish = -1;
+
+        let wishTimer;
+
+        const personalWish = document.getElementById("personal-wish");
+
+
+        function revealWish() {
+
+            let randomIndex;
+
+            do {
+
+                randomIndex = Math.floor(
+                    Math.random() * wishes.length
+                );
+
+            } while (randomIndex === lastWish);
+
+            lastWish = randomIndex;
+
+            clearTimeout(wishTimer);
+
+            personalWish.style.transition = "opacity .3s";
+
+            personalWish.style.opacity = "0";
+
+            wishTimer = setTimeout(() => {
+
+                personalWish.textContent = wishes[randomIndex];
+
+                personalWish.style.opacity = "1";
+
+            }, 300);
+
+            launchConfetti(25);
+
+        }
+
+
+        document.getElementById("wish-star")
+            .addEventListener("click", revealWish);
+
+        document.getElementById("another-wish")
+            .addEventListener("click", revealWish);
+
+
+        /* ==========================
+           CONFETI DE CELEBRACIÓN
+        ========================== */
+
+        function launchConfetti(amount = 100) {
+
+            if (reducedMotion) return;
+
+            const colors = [
+
+                "#d8b779",
+                "#f8f3e9",
+                "#a8c3ad",
+                "#bc7967",
+                "#e8d6a8",
+                "#789a82"
+
+            ];
+
+            for (let i = 0; i < amount; i++) {
+
+                const confetti = document.createElement("span");
+
+                confetti.className = "confetti";
+
+                confetti.style.left = Math.random() * 100 + "vw";
+
+                confetti.style.width =
+                    Math.random() * 7 + 4 + "px";
+
+                confetti.style.height =
+                    Math.random() * 10 + 4 + "px";
+
+                confetti.style.background = colors[
+                    Math.floor(Math.random() * colors.length)
+                ];
+
+                confetti.style.borderRadius =
+                    Math.random() > .5 ? "50%" : "2px";
+
+                confetti.style.animationDuration =
+                    Math.random() * 2 + 2 + "s";
+
+                confetti.style.animationDelay =
+                    Math.random() * .7 + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+
+                    confetti.remove();
+
+                }, 5000);
+
+            }
+
+        }
+
+
+        document.getElementById("celebrate-button")
+            .addEventListener("click", () => {
+
+                launchConfetti(180);
+
+                const button = document.getElementById(
+                    "celebrate-button"
+                );
+
+                button.textContent = "¡Por un maravilloso 2027! ✦";
+
+            });
+
+
+        /* ==========================
+           ANIMACIONES DE SCROLL
+        ========================== */
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: .08
+            });
+
+            document.querySelectorAll(".reveal")
+                .forEach(element => {
+
+                    observer.observe(element);
+
+                });
+
+        } else {
+
+            document.querySelectorAll(".reveal")
+                .forEach(element => {
+
+                    element.classList.add("visible");
+
+                });
+
+        }
+
+    </script>
+
+</body>
+</html>
